@@ -1,0 +1,30 @@
+{
+  "id": "np-audio",
+  "kind": "tool",
+  "version": "1.0.31",
+  "license": "GPL-3.0-or-later",
+  "title": "Nu Pogodi Audio Bridge",
+  "description": "Local PCM audio bridge to BMW SmartX CarLifeMedia (mgu_alsa)",
+  "requires": {
+    "mgu-deploy": "0.7.0",
+    "jap-node22": "22.23.4"
+  },
+  "uninstallable": true,
+  "uids": [
+    65534
+  ],
+  "mguHmi": ["ID7", "ID8"],
+  "files": [
+    { "path": "np-audio.js", "from": "np-audio.js", "mode": "0644" },
+    { "path": "np-alsa-play", "from": "np-alsa-play", "mode": "0755" },
+    { "path": "check.sh", "from": "check.sh", "mode": "0755" }
+  ],
+  "check": ["check.sh"],
+  "units": [
+    { "name": "np-audio.service", "from": "systemd/np-audio.service" }
+  ],
+  "enable": [
+    { "unit": "np-audio.service", "target": "multi-user.target" }
+  ],
+  "restart": ["np-audio.service"]
+}
