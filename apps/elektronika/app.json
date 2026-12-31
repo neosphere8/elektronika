@@ -2,7 +2,7 @@
   "id": "elektronika",
   "title": "Электроника",
   "description": "Сборник игр Электроника для BMW iDrive",
-  "version": "2.3.7",
+  "version": "2.3.7-ru.1",
   "vendor": "custom",
   "loggingId": "ELIM",
   "maxDiskUsage": 26214400,
