@@ -4,17 +4,19 @@
     "path": "apps/*",
     "manifest": "app.json",
     "icon": "icon.png",
-    "release": {
-      "asset": "{id}@{version}.tgz"
+    "build": {
+      "python": "kit/tools/build.py",
+      "args": ["{id}"],
+      "sdk": "oap-sdk",
+      "output": "dist/{id}@{version}.tgz"
     }
   },
   "tools": [
     {
       "id": "np-audio",
-      "version": "1.0.31",
+      "path": "tools/np-audio",
       "title": "Аудиомост Электроника (np-audio)",
       "description": "Системный сервис вывода PCM-звука игр в штатную аудиосистему BMW SmartX CarLifeMedia",
-      "asset": "np-audio@1.0.31.tgz",
       "optional": false,
       "uninstallable": true,
       "mguHmi": ["ID7", "ID8"]
