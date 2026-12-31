@@ -1,0 +1,66 @@
+{
+  "id": "elektronika",
+  "title": "Электроника",
+  "description": "Сборник игр Электроника для BMW iDrive",
+  "version": "2.3.7",
+  "vendor": "custom",
+  "loggingId": "ELIM",
+  "maxDiskUsage": 26214400,
+  "iconGlyph": "NP",
+  "mguHmi": ["ID7", "ID8"],
+  "requires": {
+    "idrive7-renderd": "2.1.18",
+    "mgu-inputgate": "1.1.0",
+    "np-audio": "1.0.31"
+  },
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    },
+    "de.bmw.infotainment.controlelements.FrontCCU": {
+      "statusRotaryEncoderState": "rs",
+      "statusPushButtonsState": "rs"
+    },
+    "org.genivi.am.commandinterface.CommandControl": {
+      "_instances": "1",
+      "_methods": ["connect", "disconnect", "getListMainConnections"]
+    },
+    "org.genivi.am.routinginterface.RoutingControlObserver": {
+      "_instances": "1",
+      "_methods": ["hookSourceAvailablityStatusChange"]
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "menu",
+      "title": "Электроника",
+      "settings": false,
+      "items": [
+        ["button", "BTN_SEL_NUPOGODI", "Ну Погоди (ИМ-02)"],
+        ["button", "BTN_SEL_TAYNYOKE", "Тайны Океана (ИМ-03)"],
+        ["button", "BTN_SEL_VESPOVAR", "Веселый Повар (ИМ-04)"],
+        ["button", "BTN_SEL_KOSMICMT", "Космический Мост (ИМ-09)"],
+        ["button", "BTN_SEL_ASLALOM", "Автослалом (ИМ-23)"],
+        ["button", "BTN_SETTINGS", "Настройки"]
+      ]
+    },
+    {
+      "name": "GAME",
+      "kind": "canvas",
+      "title": "Elektronika",
+      "bar": false,
+      "header": false
+    }
+  ],
+  "startWidget": {
+    "name": "Электроника",
+    "layout": "LT_Table_OnlineApps_DriveRecorderWidget",
+    "image": "BackgroundImage1",
+    "size": [384, 256]
+  },
+  "settings": [
+    { "key": "parkedOnly", "label": "Игра только во время парковки", "type": "bool", "default": true },
+    { "key": "autoStartLast", "label": "Запуск игры при старте(скрывать меню)", "type": "bool", "default": false }
+  ]
+}
