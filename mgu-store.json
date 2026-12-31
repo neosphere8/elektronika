@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "elektronika",
+      "version": "2.3.7-ru.1",
+      "title": "Электроника",
+      "description": "Сборник игр Электроника (Ну, погоди!, Тайны океана, Весёлый повар, Космический мост, Автослалом) для BMW iDrive",
+      "icon": "icon.png",
+      "asset": "elektronika@2.3.7-ru.1.tgz",
+      "mguHmi": ["ID7", "ID8"],
+      "requires": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0",
+        "np-audio": "1.0.31"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "np-audio",
+      "version": "1.0.31",
+      "title": "Аудиомост Электроника (np-audio)",
+      "description": "Системный сервис вывода PCM-звука игр в штатную аудиосистему BMW SmartX CarLifeMedia",
+      "asset": "np-audio@1.0.31.tgz",
+      "optional": false,
+      "uninstallable": true,
+      "mguHmi": ["ID7", "ID8"]
+    }
+  ]
+}
